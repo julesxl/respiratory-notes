@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Respiratory System — Structure First</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --ink:#000000;
+      --muted:#333333;
+      --line:#cfcfcf;
+      --soft:#f6f6f6;
+      --accent:#000000;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      padding:20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.4;
+    }
+    .wrap{ max-width: 1050px; margin: 0 auto; }
+    h1{ margin:0 0 6px 0; font-size: 1.55rem; }
+    h2{ margin:0 0 8px 0; font-size: 1.15rem; }
+    h3{ margin:0 0 8px 0; font-size: 1rem; }
+    p{ margin:0 0 10px 0; }
+    .sub{ color:var(--muted); margin-bottom:16px; }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 12px 0 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    button{
+      background:var(--card);
+      color:var(--ink);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:8px 12px;
+      cursor:pointer;
+      font: inherit;
+    }
+    button:hover{ border-color:var(--accent); }
+    .active-mode{ font-weight:700; border-color:var(--accent); }
+
+    section{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      margin:14px 0;
+      background:var(--card);
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      margin:10px 0;
+      background:rgba(0,0,0,0.012);
+    }
+    details details{
+      background:rgba(0,0,0,0.02);
+      border-radius:12px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      list-style:none;
+      outline:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    summary::before{
+      content:"▸";
+      display:inline-block;
+      margin-right:10px;
+      transform: translateY(-1px);
+    }
+    details[open] > summary::before{ content:"▾"; }
+
+    .mini-meta{
+      color:var(--muted);
+      margin-top:6px;
+      font-size:0.95rem;
+    }
+    .note{
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .pill{
+      display:inline-block;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:2px 8px;
+      font-size:0.8rem;
+      margin:0 6px 6px 0;
+    }
+    ul, ol{ margin:8px 0 0 22px; }
+    li{ margin:6px 0; }
+    .tight li{ margin:4px 0; }
+    .plain-stack{ margin-top:8px; }
+    .kv{ display:grid; grid-template-columns: 120px 1fr; gap:8px; align-items:start; margin:10px 0; }
+    .kv .fc-term{ font-weight:700; }
+    .kv .fc-def{ display:block; }
+    @media (max-width: 640px){ .kv{ grid-template-columns: 108px 1fr; gap:6px; } }
+
+    .fc-card{ position:relative; }
+    .fc-term{
+      appearance:none;
+      background:transparent;
+      border:0;
+      padding:0;
+      margin:0;
+      color:var(--ink);
+      font: inherit;
+      font-weight:700;
+      cursor:pointer;
+      text-align:left;
+    }
+    .fc-term:hover{ text-decoration: underline; text-underline-offset: 3px; }
+    .fc-def{ display:inline; }
+    .fc-hidden .fc-def{ display:none; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap:10px;
+      margin-top:8px;
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+      background:var(--soft);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin:10px 0 0 0;
+      font-size:0.96rem;
+    }
+    th, td{
+      border:1px solid var(--line);
+      padding:8px 10px;
+      text-align:left;
+      vertical-align:top;
+    }
+    th{ background:#f2f2f2; }
+
+    @media (max-width: 640px){
+      body{ padding:14px; }
+      h1{ font-size:1.35rem; }
+      section{ padding:12px; }
+      details{ padding:9px 10px; }
+      .toolbar{ gap:8px; }
+      button{ padding:8px 10px; }
+    }
+
+    @media print{
+      body{ padding:0; }
+      .toolbar{ display:none !important; }
+      section, details{ border-color:#bbb; background:#fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="pageRoot">
+    <h1>Respiratory System — Structure First, Function Nested Inside</h1>
+    <p class="sub">One-page intro lecture build. Everything expandable starts collapsed. Definitions are visible until you hide them, and Study Mode flips the whole page into manual reveal.</p>
+
+    <div class="toolbar">
+      <button id="expandAllBtn" type="button">Expand All</button>
+      <button id="collapseAllBtn" type="button">Collapse All</button>
+      <button id="studyToggle" type="button">Study Mode</button>
+    </div>
+
+
+    <section>
+      <h2>Definitions</h2>
+      <ul class="tight">
+        <li class="fc-card"><button class="fc-term" type="button">Conducting zone</button><span class="fc-def">: nose → terminal bronchioles.</span></li>
+        <li class="fc-card"><button class="fc-term" type="button">Respiratory zone</button><span class="fc-def">: respiratory bronchioles → alveoli.</span></li>
+        <li class="fc-card"><button class="fc-term" type="button">Ventilation</button><span class="fc-def">: movement of air into and out of the lungs.</span></li>
+        <li class="fc-card"><button class="fc-term" type="button">External respiration</button><span class="fc-def">: exchange of gases between alveoli and pulmonary capillary blood.</span></li>
+        <li class="fc-card"><button class="fc-term" type="button">Internal respiration</button><span class="fc-def">: exchange of gases between systemic capillary blood and tissues.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Structural Regions</h2>
+
+      <details>
+        <summary>1) Conducting Zone</summary>
+        <div class="mini-meta"><b>Extent:</b> nose → terminal bronchioles</div>
+        <div class="mini-meta"><b>Function:</b> conducts, filters, warms, and humidifies air before gas exchange begins.</div>
+
+        <details>
+          <summary>What is in it</summary>
+          <ul>
+            <li class="fc-card"><button class="fc-term" type="button">Nose</button><span class="fc-def">: external entry point for inspired air.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Nasal cavity</button><span class="fc-def">: internal air passage lined with mucosa that warms, humidifies, and filters incoming air.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Paranasal sinuses</button><span class="fc-def">: air-filled spaces that connect to the nasal cavity and help condition air while lightening the skull.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pharynx</button><span class="fc-def">: muscular passageway shared by the respiratory and digestive systems.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Larynx</button><span class="fc-def">: cartilaginous airway structure that connects the pharynx to the trachea and supports phonation.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Trachea</button><span class="fc-def">: larger conducting tube supported by C-shaped cartilage rings that keep the airway patent.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Bronchi</button><span class="fc-def">: branching conducting airways that distribute air into the lungs.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Bronchioles</button><span class="fc-def">: smaller conducting airways with more smooth muscle and no supporting cartilage plates.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Terminal bronchioles</button><span class="fc-def">: the smallest structures of the conducting zone, ending just before gas exchange begins.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>What does it do</summary>
+          <ul class="tight">
+            <li class="fc-card"><button class="fc-term" type="button">Air conduction</button><span class="fc-def">: provides a pathway for airflow.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Air conditioning</button><span class="fc-def">: warms, humidifies, and filters incoming air.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Defense and clearance</button><span class="fc-def">: mucus, cilia, and reflexes help trap and remove particles.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Air distribution</button><span class="fc-def">: branches inspired air toward deeper lung regions.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Phonation contribution</button><span class="fc-def">: the larynx contributes to sound production.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Why it matters</summary>
+          <p>The conducting zone protects delicate exchange surfaces by doing the dirty prep work first. Air arrives to the deep lung cleaner, warmer, and wetter than when it entered.</p>
+          <p class="note">No alveoli are present here, so this region conducts and conditions air before gas exchange begins.</p>
+        </details>
+      </details>
+
+      <details>
+        <summary>2) Respiratory Zone</summary>
+        <div class="mini-meta"><b>Extent:</b> respiratory bronchioles → alveoli</div>
+        <div class="mini-meta"><b>Function:</b> performs gas exchange between air and blood.</div>
+
+        <details>
+          <summary>What is in it</summary>
+          <ul>
+            <li class="fc-card"><button class="fc-term" type="button">Respiratory bronchioles</button><span class="fc-def">: transitional airways where alveoli first begin to appear in the wall.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Alveolar ducts</button><span class="fc-def">: elongated passages lined by openings into many alveoli.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Alveolar sacs</button><span class="fc-def">: clusters of alveoli opening into a common chamber.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Alveoli</button><span class="fc-def">: microscopic air sacs whose thin walls allow diffusion of oxygen and carbon dioxide.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>What does it do</summary>
+          <ul class="tight">
+            <li class="fc-card"><button class="fc-term" type="button">External respiration</button><span class="fc-def">: oxygen moves into blood and carbon dioxide moves out into alveolar air.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Diffusion surface</button><span class="fc-def">: thin barrier plus large surface area favor gas transfer.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Surface stabilization</button><span class="fc-def">: surfactant reduces surface tension and helps keep alveoli open.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Alveolar defense</button><span class="fc-def">: macrophages patrol the exchange surface.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Why it matters</summary>
+          <p>This is where the lung stops being plumbing and starts being an exchange organ. Air must arrive here, and blood must pass here, for oxygenation to mean anything.</p>
+          <p class="note">Alveoli are present here, so this region is where gas exchange begins.</p>
+        </details>
+      </details>
+
+      <details>
+        <summary>3) Ventilatory Apparatus</summary>
+        <div class="mini-meta"><b>Extent:</b> diaphragm, intercostals, accessory muscles, thoracic cage, pleura, pleural cavity</div>
+        <div class="mini-meta"><b>Function:</b> generates the pressure changes that move air.</div>
+
+        <details>
+          <summary>What is in it</summary>
+          <ul>
+            <li class="fc-card"><button class="fc-term" type="button">Diaphragm</button><span class="fc-def">: dome-shaped primary muscle of inspiration.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">External intercostals</button><span class="fc-def">: muscles that assist rib elevation during inspiration.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Internal intercostals</button><span class="fc-def">: muscles that can assist active expiration depending on the context.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Accessory muscles</button><span class="fc-def">: extra muscles recruited during labored breathing.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Thoracic cage</button><span class="fc-def">: bony framework that protects the lungs and changes thoracic volume with breathing.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pleura</button><span class="fc-def">: serous membranes covering lung and thoracic wall surfaces.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pleural cavity</button><span class="fc-def">: thin fluid-containing potential space allowing low-friction lung movement.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>What does it do</summary>
+          <ul class="tight">
+            <li class="fc-card"><button class="fc-term" type="button">Ventilation</button><span class="fc-def">: drives bulk movement of air in and out.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pressure generation</button><span class="fc-def">: thoracic expansion lowers pressure enough to draw air inward.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Mechanical expansion</button><span class="fc-def">: enlarges thoracic volume during inspiration.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Elastic recoil context</button><span class="fc-def">: recoil helps explain why quiet expiration is usually passive.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Protection</button><span class="fc-def">: the thoracic cage protects the lungs.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Why it matters</summary>
+          <p>Without this region, the airway is just a set of tubes. Air still needs a pressure gradient to move, and that gradient is created by mechanics, not by wishful thinking.</p>
+        </details>
+      </details>
+
+      <details>
+        <summary>4) Pulmonary Circulatory Interface</summary>
+        <div class="mini-meta"><b>Extent:</b> pulmonary arteries → pulmonary capillaries → pulmonary veins</div>
+        <div class="mini-meta"><b>Function:</b> brings blood to the alveoli for gas exchange and carries exchanged gases away.</div>
+
+        <details>
+          <summary>What is in it</summary>
+          <ul>
+            <li class="fc-card"><button class="fc-term" type="button">Pulmonary arteries</button><span class="fc-def">: vessels carrying deoxygenated blood from the right ventricle toward the lungs.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pulmonary arterioles</button><span class="fc-def">: smaller arterial branches distributing blood within the lungs.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pulmonary capillaries</button><span class="fc-def">: thin-walled exchange vessels wrapping around alveoli.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pulmonary venules</button><span class="fc-def">: small veins draining oxygenated blood away from the exchange bed.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Pulmonary veins</button><span class="fc-def">: vessels returning oxygenated blood to the left atrium.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Alveolar-capillary interface</button><span class="fc-def">: the close structural relationship between alveolar air space and pulmonary capillary blood.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>What does it do</summary>
+          <ul class="tight">
+            <li class="fc-card"><button class="fc-term" type="button">Perfusion</button><span class="fc-def">: blood flows through pulmonary capillaries.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Blood pickup / drop-off</button><span class="fc-def">: blood gains oxygen and unloads carbon dioxide.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Exchange partnership</button><span class="fc-def">: capillaries complete external respiration with alveoli.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">V/Q preview</button><span class="fc-def">: ventilation and perfusion must meet in the same neighborhood.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Why it matters</summary>
+          <p>External respiration is an interface event, not a solo performance by the alveolus. Air must reach the alveolus and blood must reach that alveolus at the same time.</p>
+        </details>
+      </details>
+
+      <details>
+        <summary>5) Blood and Tissue Bridge</summary>
+        <div class="mini-meta"><b>Extent:</b> red blood cells / hemoglobin → systemic circulation → systemic capillaries → tissues</div>
+        <div class="mini-meta"><b>Function:</b> transports gases and completes respiration at the tissue level.</div>
+
+        <details>
+          <summary>What is in it</summary>
+          <ul>
+            <li class="fc-card"><button class="fc-term" type="button">Red blood cells</button><span class="fc-def">: cells specialized for gas carriage.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Hemoglobin</button><span class="fc-def">: iron-containing protein that carries most oxygen in blood.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Plasma</button><span class="fc-def">: liquid blood component that carries dissolved substances, including some carbon dioxide.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Systemic capillaries</button><span class="fc-def">: exchange vessels where blood meets body tissues.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Body tissues</button><span class="fc-def">: cells and organs that need oxygen and produce carbon dioxide.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>What does it do</summary>
+          <ul class="tight">
+            <li class="fc-card"><button class="fc-term" type="button">Gas transport</button><span class="fc-def">: oxygen and carbon dioxide are carried in blood.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Internal respiration</button><span class="fc-def">: gases are exchanged between systemic capillary blood and tissues.</span></li>
+            <li class="fc-card"><button class="fc-term" type="button">Link to cellular respiration</button><span class="fc-def">: delivered oxygen supports ATP production in tissues.</span></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Why it matters</summary>
+          <p>Breathing is only useful if oxygen reaches tissues and carbon dioxide comes back from tissues. Otherwise the lung would be performing expensive theater.</p>
+        </details>
+      </details>
+    </section>
+
+    <section>
+      <h2>Integrated Functions</h2>
+
+      <details>
+        <summary>Ventilation</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: bulk movement of air into and out of the lungs.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Formed by</button><span class="fc-def">: ventilatory apparatus + patent conducting airways + elastic lung properties.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Function</button><span class="fc-def">: moves air, but does not by itself guarantee gas exchange into blood.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>External Respiration</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: exchange of gases between alveoli and pulmonary capillary blood.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Formed by</button><span class="fc-def">: respiratory zone + pulmonary circulatory interface.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Function</button><span class="fc-def">: loads oxygen into blood and unloads carbon dioxide from blood.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Gas Transport</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: carriage of oxygen and carbon dioxide in blood.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Formed by</button><span class="fc-def">: red blood cells + hemoglobin + plasma.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Function</button><span class="fc-def">: carries gases between the lung and the tissues.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Internal Respiration</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: exchange of gases between systemic capillary blood and tissues.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Formed by</button><span class="fc-def">: blood and tissue bridge + tissue perfusion.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Function</button><span class="fc-def">: delivers oxygen to tissues and receives carbon dioxide from them.</span></li>
+        </ul>
+      </details>
+    <section>
+      <h2>Pulmonary Volumes and Capacities</h2>
+      <p class="note">This is kept as its own box because students need the names early, even before they fully understand the spirometry gremlins.</p>
+
+      <details>
+        <summary>Volumes and capacities</summary>
+        <ul>
+          <li class="fc-card"><button class="fc-term" type="button">Tidal volume (TV)</button><span class="fc-def">: air moved in a normal quiet breath.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Inspiratory reserve volume (IRV)</button><span class="fc-def">: extra air that can be inhaled after a normal inspiration.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Expiratory reserve volume (ERV)</button><span class="fc-def">: extra air that can be exhaled after a normal expiration.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Residual volume (RV)</button><span class="fc-def">: air left after maximal exhalation; helps prevent alveolar collapse.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Inspiratory capacity (IC)</button><span class="fc-def">: maximal inhalation after a normal exhalation = <b>TV + IRV</b>.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Functional residual capacity (FRC)</button><span class="fc-def">: air left after a normal exhalation = <b>ERV + RV</b>.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Vital capacity (VC)</button><span class="fc-def">: maximal exhalation after maximal inhalation = <b>IRV + TV + ERV</b>.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Total lung capacity (TLC)</button><span class="fc-def">: total air in the lungs after maximal inhalation = <b>VC + RV</b>.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Minute ventilation (V̇E)</button><span class="fc-def">: air moved per minute = <b>respiratory rate × tidal volume</b>.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Alveolar ventilation (V̇A)</button><span class="fc-def">: fresh air reaching gas exchange = <b>respiratory rate × (tidal volume − dead space)</b>.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Quick relationships table</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>Meaning</th>
+              <th>Relationship</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>TV</b></td><td>quiet breath</td><td>basic breath size</td></tr>
+            <tr><td><b>IC</b></td><td>how much more you can inhale after a normal exhale</td><td><b>TV + IRV</b></td></tr>
+            <tr><td><b>FRC</b></td><td>what remains after a normal exhale</td><td><b>ERV + RV</b></td></tr>
+            <tr><td><b>VC</b></td><td>largest movable volume</td><td><b>IRV + TV + ERV</b></td></tr>
+            <tr><td><b>TLC</b></td><td>absolute lung maximum</td><td><b>VC + RV</b></td></tr>
+            <tr><td><b>V̇E vs V̇A</b></td><td>all moved air vs fresh exchange air</td><td><b>V̇A</b> subtracts dead space</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section>
+      <h2>Diseases</h2>
+
+      <details>
+        <summary>Obstructive diseases</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: harder to get air out; airflow is limited, especially during expiration.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Asthma</button><span class="fc-def">: chronic inflammatory airway disease with episodic bronchoconstriction that usually causes reversible airflow obstruction.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Chronic bronchitis</button><span class="fc-def">: COPD pattern marked by chronic productive cough and mucus hypersecretion that narrows conducting airways.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Emphysema</button><span class="fc-def">: destruction of alveolar walls with loss of elastic recoil, which promotes air trapping and difficult expiration.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">COPD</button><span class="fc-def">: chronic obstructive pulmonary disease; persistent airflow limitation, most commonly involving chronic bronchitis, emphysema, or both.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Restrictive diseases</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: harder to get air in; lungs or the breathing apparatus cannot expand normally, so lung volumes are reduced.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pulmonary fibrosis</button><span class="fc-def">: scarring of lung interstitium that makes the lungs stiff and reduces expansion.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Interstitial lung disease</button><span class="fc-def">: group of disorders affecting lung interstitium, often causing inflammation or fibrosis with reduced compliance.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">ARDS</button><span class="fc-def">: acute respiratory distress syndrome; diffuse inflammatory lung injury that floods and stiffens alveoli, producing severe restriction and gas-exchange failure.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Obesity-related restriction</button><span class="fc-def">: excess body mass limits chest wall and diaphragmatic movement, reducing lung expansion.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Kyphoscoliosis</button><span class="fc-def">: combined spinal curvature deformity that distorts the thoracic cage and restricts lung inflation.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Gas-exchange diseases</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: air may reach the alveoli, but oxygen and carbon dioxide do not cross the respiratory membrane well.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pneumonia</button><span class="fc-def">: infection and inflammation of lung parenchyma that fills alveoli with inflammatory material and impairs oxygen diffusion.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pulmonary edema</button><span class="fc-def">: fluid accumulation in lung interstitium or alveoli that thickens the diffusion path and interferes with oxygenation.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">ARDS</button><span class="fc-def">: diffuse alveolar injury that disrupts the respiratory membrane and severely impairs oxygen transfer.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Perfusion diseases</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: the main problem is blood flow past ventilated alveoli rather than airflow itself.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pulmonary embolism</button><span class="fc-def">: blockage of pulmonary arterial flow, usually by a thrombus, so ventilated alveoli are not adequately perfused.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pulmonary vascular disease</button><span class="fc-def">: disorders of the pulmonary blood vessels that impair flow through the lung circulation and reduce effective perfusion.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Pleural and mechanical diseases</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: lung expansion is disrupted by problems in the pleura, chest wall, or mechanics of breathing.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pneumothorax</button><span class="fc-def">: air in the pleural space that breaks normal negative pressure and allows partial or complete lung collapse.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Pleural effusion</button><span class="fc-def">: excess fluid in the pleural space that compresses the lung and restricts expansion.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Flail chest</button><span class="fc-def">: segment of rib cage detached by multiple fractures, causing paradoxical chest wall motion and ineffective ventilation.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Chest wall deformity</button><span class="fc-def">: abnormal thoracic structure that mechanically limits normal chest expansion.</span></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Control and neuromuscular diseases</summary>
+        <ul class="tight">
+          <li class="fc-card"><button class="fc-term" type="button">Definition</button><span class="fc-def">: the lungs and airways may be present, but the drive or muscular ability to breathe is impaired.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Opioid respiratory depression</button><span class="fc-def">: suppression of brainstem respiratory drive by opioids, leading to slow and shallow breathing.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Brainstem injury</button><span class="fc-def">: damage to medullary or pontine centers that normally generate and regulate breathing rhythm.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Myasthenia gravis</button><span class="fc-def">: autoimmune disease of the neuromuscular junction causing fatigable weakness that can involve respiratory muscles.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">Guillain-Barré syndrome</button><span class="fc-def">: acute immune-mediated polyneuropathy that can weaken the diaphragm and other respiratory muscles.</span></li>
+          <li class="fc-card"><button class="fc-term" type="button">High cervical spinal cord injury</button><span class="fc-def">: injury above key respiratory motor pathways that can severely impair or eliminate voluntary breathing effort.</span></li>
+        </ul>
+      </details>
+    </section>
+
+  <script>
+    const expandAllBtn = document.getElementById('expandAllBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+    const studyToggle = document.getElementById('studyToggle');
+    let studyMode = false;
+
+    function toggleAll(openState){
+      document.querySelectorAll('details').forEach(d => d.open = openState);
+    }
+
+    function revealAll(show){
+      document.querySelectorAll('.fc-card').forEach(card => {
+        card.classList.toggle('fc-hidden', !show);
+      });
+    }
+
+    function setOpenStateButton(activeBtn){
+      [expandAllBtn, collapseAllBtn].forEach(btn => btn.classList.remove('active-mode'));
+      if(activeBtn){
+        activeBtn.classList.add('active-mode');
+      }
+    }
+
+    expandAllBtn.addEventListener('click', () => {
+      toggleAll(true);
+      setOpenStateButton(expandAllBtn);
+    });
+
+    collapseAllBtn.addEventListener('click', () => {
+      toggleAll(false);
+      setOpenStateButton(collapseAllBtn);
+    });
+
+    studyToggle.addEventListener('click', () => {
+      studyMode = !studyMode;
+      studyToggle.classList.toggle('active-mode', studyMode);
+      if(studyMode){
+        revealAll(false);
+      } else {
+        revealAll(true);
+      }
+    });
+
+    document.querySelectorAll('.fc-card').forEach(card => {
+      const btn = card.querySelector('.fc-term');
+      btn.addEventListener('click', () => {
+        card.classList.toggle('fc-hidden');
+      });
+    });
+
+    revealAll(true);
+    setOpenStateButton(collapseAllBtn);
+  </script>
+</body>
+</html>
